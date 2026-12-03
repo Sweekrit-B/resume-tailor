@@ -1,0 +1,25 @@
+name: Release
+
+# Push a tag like v1.0.0 to publish a GitHub release with one claude.ai upload zip per skill.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check tag matches plugin.json version
+        run: |
+          v=$(python3 -c "import json;print(json.load(open('.claude-plugin/plugin.json'))['version'])")
+          test "v$v" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != plugin.json v$v"; exit 1; }
+      - name: Build skill zips (one per skill, as claude.ai expects)
+        run: mkdir -p dist && cd skills && for s in */; do zip -r "../dist/${s%/}.zip" "$s"; done
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" dist/*.zip --generate-notes

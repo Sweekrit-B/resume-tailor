@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX, poppler, LibreOffice and python-docx
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra \
+            texlive-fonts-recommended poppler-utils libreoffice-writer python3-docx
+      - name: Validate JSON
+        run: |
+          for f in .claude-plugin/*.json skills/resume-tailor/templates/content.json; do
+            python3 -m json.tool "$f" > /dev/null
+          done
+      - name: Build the example resume and cover letter
+        run: /usr/bin/python3 tests/test_tools.py

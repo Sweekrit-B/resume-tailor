@@ -1,0 +1,8 @@
+{
+  "name": "resume-tailor",
+  "version": "1.0.0",
+  "description": "Tailor a one-page LaTeX resume and a short cover letter to each job posting, using only facts from your own Experience List.",
+  "author": { "name": "Sweekrit Bhatnagar" },
+  "license": "MIT",
+  "keywords": ["resume", "cv", "cover-letter", "latex", "job-search"]
+}

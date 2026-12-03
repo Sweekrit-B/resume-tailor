@@ -1,0 +1,11 @@
+Dear Hiring Team,
+
+I'm a junior in Computer Science at State University, and I'm applying to the Backend Engineering Intern role because your team owns the ingestion pipeline behind every Fabrikam dashboard, which is the kind of work I've enjoyed most.
+
+At Northwind Analytics, I built a Python ETL service on AWS Lambda that ingests over 3 million retail events a day into Postgres. I cut the nightly report from 4 hours to 35 minutes by switching to batched COPY loads, and added schema validation that now catches more than 1,200 bad records a week.
+
+Outside work, I built a distributed key-value store in Go with Raft that survives 2 of 5 node failures without losing data. Designing for failure first is how I'd want to approach your ingestion work too.
+
+Thanks for reading.
+
+Alex Rivera

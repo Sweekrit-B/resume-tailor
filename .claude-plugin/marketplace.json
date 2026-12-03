@@ -1,0 +1,12 @@
+{
+  "name": "resume-tailor",
+  "owner": { "name": "Sweekrit Bhatnagar" },
+  "metadata": { "description": "Resume and cover letter tailoring skills for Claude." },
+  "plugins": [
+    {
+      "name": "resume-tailor",
+      "source": "./",
+      "description": "Tailored one-page LaTeX resumes and cover letters from your own Experience List."
+    }
+  ]
+}

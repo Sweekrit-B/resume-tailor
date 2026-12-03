@@ -1,0 +1,114 @@
+{
+  "output_name": "alex_rivera_resume_fabrikam_backend_engineering_intern",
+  "bullet_range": [95, 120],
+  "header": {
+    "name": "Alex Rivera",
+    "phone": "555-010-0199",
+    "email": "alex.rivera@example.com",
+    "linkedin": "linkedin.com/in/example",
+    "github": "github.com/example",
+    "site": "example.com"
+  },
+  "education": {
+    "school": "State University",
+    "dates": "September 2023 -- June 2027",
+    "degree": "B.S. Computer Science, Minor in Statistics -- GPA: 3.82",
+    "location": "Springfield, IL"
+  },
+  "sections": [
+    {
+      "kind": "jobs",
+      "title": "Experience",
+      "entries": [
+        {
+          "title": "Software Engineering Intern",
+          "org": "Northwind Analytics",
+          "loc": "Chicago, IL",
+          "dates": "June 2026 -- September 2026",
+          "bullets": [
+            "Built a Python ETL service on **AWS Lambda** ingesting **3M+ retail events/day** into Postgres for analytics",
+            "Cut nightly report runtime from **4 hours to 35 minutes** by replacing row-by-row inserts with COPY batches",
+            "Added pydantic schema validation that caught **1,200+ malformed records/week** before they reached dashboards",
+            "Wrote pytest integration tests that raised service coverage from **41% to 87%** and gated every deploy in CI"
+          ]
+        },
+        {
+          "title": "Machine Learning Intern",
+          "org": "Contoso Robotics",
+          "loc": "Remote",
+          "dates": "January 2026 -- May 2026",
+          "bullets": [
+            "Trained a PyTorch shelf detector on **18,000** labeled warehouse images, reaching **0.91 mAP@0.5** on test",
+            "Quantized the detector to **INT8** with ONNX Runtime, cutting edge inference latency from **120 ms to 38 ms**",
+            "Built a labeling QA script that flagged **6%** of training labels as inconsistent for relabeling before retraining"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "jobs",
+      "title": "Research & Student Teams",
+      "entries": [
+        {
+          "title": "Undergraduate Researcher",
+          "org": "State University NLP Lab",
+          "loc": "Springfield, IL",
+          "dates": "September 2025 -- Present",
+          "bullets": [
+            "Fine-tune a **350M**-parameter transformer with LoRA for clinical notes; macro-F1 **0.84** vs **0.71** baseline",
+            "Built an evaluation harness running **5-fold CV** across **12** model and prompt configurations reproducibly"
+          ]
+        },
+        {
+          "title": "Software Lead",
+          "org": "Solar Car Team",
+          "loc": "Springfield, IL",
+          "dates": "October 2023 -- Present",
+          "bullets": [
+            "Lead a **6-person** software sub-team; wrote C++ telemetry firmware streaming **40 sensors at 10 Hz** to the pit"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "projects",
+      "title": "Projects",
+      "entries": [
+        {
+          "name": "Distributed Key-Value Store",
+          "tech": "Go, Raft, gRPC",
+          "bullets": [
+            "Implemented **Raft** leader election and log replication; survives **2 of 5** node failures with no data loss",
+            "Benchmarked **18K writes/s** on a 5-node local cluster and documented the latency and throughput tradeoffs"
+          ]
+        },
+        {
+          "name": "Course Search Assistant",
+          "tech": "Python, FastAPI, pgvector",
+          "bullets": [
+            "Built a RAG assistant over **4,000** course descriptions with FastAPI; used by **900+ students** in its first term",
+            "Cut answer latency from **2.4 s to 0.9 s** with embedding caching and HNSW indexes in pgvector on Postgres"
+          ]
+        },
+        {
+          "name": "Neural Network From Scratch",
+          "tech": "C++, Eigen",
+          "bullets": [
+            "Implemented backpropagation, Adam and batch norm without ML libraries, reaching **97.8%** MNIST test accuracy",
+            "Profiled and vectorized the matrix operations with Eigen for a **6x** training speedup over the naive version"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "skills",
+      "title": "Technical Skills",
+      "rows": [
+        ["Languages", "Python, Go, C++, SQL, TypeScript, Java"],
+        ["Backend & Cloud", "FastAPI, gRPC, Postgres, AWS (Lambda, S3), Docker, GitHub Actions, REST APIs, CI/CD"],
+        ["ML & Data", "PyTorch, scikit-learn, ONNX Runtime, pandas, LoRA, pgvector"],
+        ["Concepts", "Distributed systems, Raft, model quantization, schema validation, integration testing"]
+      ]
+    }
+  ]
+}
