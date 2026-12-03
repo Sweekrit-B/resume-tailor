@@ -1,6 +1,9 @@
 {
   "output_name": "alex_rivera_resume_fabrikam_backend_engineering_intern",
-  "bullet_range": [95, 120],
+  "bullet_range": [
+    95,
+    120
+  ],
   "header": {
     "name": "Alex Rivera",
     "phone": "555-010-0199",
@@ -40,7 +43,19 @@
           "bullets": [
             "Trained a PyTorch shelf detector on **18,000** labeled warehouse images, reaching **0.91 mAP@0.5** on test",
             "Quantized the detector to **INT8** with ONNX Runtime, cutting edge inference latency from **120 ms to 38 ms**",
-            "Built a labeling QA script that flagged **6%** of training labels as inconsistent for relabeling before retraining"
+            "Built a labeling QA script that flagged **6%** of training labels as inconsistent for relabeling before retraining",
+            "Wrote a FastAPI inference service with request batching that serves **250 requests/s** on a single GPU node"
+          ]
+        },
+        {
+          "title": "Software Engineering Intern",
+          "org": "Tailspin Logistics",
+          "loc": "Denver, CO",
+          "dates": "June 2025 -- August 2025",
+          "bullets": [
+            "Built a TypeScript route-status API on Node and Postgres serving **40K requests/day** to **12** warehouse dashboards",
+            "Replaced the API's polling job with Postgres **LISTEN/NOTIFY**, cutting status update lag from **60 s to under 2 s**",
+            "Containerized **3** services with Docker and moved their deploys to **GitHub Actions**, removing manual releases"
           ]
         }
       ]
@@ -56,7 +71,8 @@
           "dates": "September 2025 -- Present",
           "bullets": [
             "Fine-tune a **350M**-parameter transformer with LoRA for clinical notes; macro-F1 **0.84** vs **0.71** baseline",
-            "Built an evaluation harness running **5-fold CV** across **12** model and prompt configurations reproducibly"
+            "Built an evaluation harness running **5-fold CV** across **12** model and prompt configurations reproducibly",
+            "Ran ablations over **4** LoRA ranks to pick the deployed configuration; co-authoring a paper draft on the results"
           ]
         },
         {
@@ -65,7 +81,9 @@
           "loc": "Springfield, IL",
           "dates": "October 2023 -- Present",
           "bullets": [
-            "Lead a **6-person** software sub-team; wrote C++ telemetry firmware streaming **40 sensors at 10 Hz** to the pit"
+            "Lead a **6-person** software sub-team; wrote C++ telemetry firmware streaming **40 sensors at 10 Hz** to the pit",
+            "Built a live race dashboard in TypeScript over **WebSockets**, used by the strategy crew at **3** competitions",
+            "Added CAN bus fault detection that caught **2** battery sensor failures during testing before race day"
           ]
         }
       ]
@@ -79,7 +97,8 @@
           "tech": "Go, Raft, gRPC",
           "bullets": [
             "Implemented **Raft** leader election and log replication; survives **2 of 5** node failures with no data loss",
-            "Benchmarked **18K writes/s** on a 5-node local cluster and documented the latency and throughput tradeoffs"
+            "Benchmarked **18K writes/s** on a 5-node local cluster and documented the latency and throughput tradeoffs",
+            "Wrote a fault-injection suite that kills and partitions nodes across **500** runs; found and fixed **3** split-brain bugs"
           ]
         },
         {
@@ -87,15 +106,17 @@
           "tech": "Python, FastAPI, pgvector",
           "bullets": [
             "Built a RAG assistant over **4,000** course descriptions with FastAPI; used by **900+ students** in its first term",
-            "Cut answer latency from **2.4 s to 0.9 s** with embedding caching and HNSW indexes in pgvector on Postgres"
+            "Cut answer latency from **2.4 s to 0.9 s** with embedding caching and HNSW indexes in pgvector on Postgres",
+            "Added source course page citations to every answer; wrong-course reports fell from **9% to 2%** of all answers"
           ]
         },
         {
           "name": "Neural Network From Scratch",
-          "tech": "C++, Eigen",
+          "tech": "C++, Eigen, GoogleTest",
           "bullets": [
             "Implemented backpropagation, Adam and batch norm without ML libraries, reaching **97.8%** MNIST test accuracy",
-            "Profiled and vectorized the matrix operations with Eigen for a **6x** training speedup over the naive version"
+            "Profiled and vectorized the matrix operations with Eigen for a **6x** training speedup over the naive version",
+            "Wrote finite-difference gradient checks for every layer as **GoogleTest** unit tests to verify backpropagation"
           ]
         }
       ]
@@ -104,10 +125,22 @@
       "kind": "skills",
       "title": "Technical Skills",
       "rows": [
-        ["Languages", "Python, Go, C++, SQL, TypeScript, Java"],
-        ["Backend & Cloud", "FastAPI, gRPC, Postgres, AWS (Lambda, S3), Docker, GitHub Actions, REST APIs, CI/CD"],
-        ["ML & Data", "PyTorch, scikit-learn, ONNX Runtime, pandas, LoRA, pgvector"],
-        ["Concepts", "Distributed systems, Raft, model quantization, schema validation, integration testing"]
+        [
+          "Languages",
+          "Python, Go, C++, SQL, TypeScript, Java"
+        ],
+        [
+          "Backend & Cloud",
+          "FastAPI, Node, gRPC, Postgres, AWS (Lambda, S3), Docker, GitHub Actions, REST APIs, CI/CD"
+        ],
+        [
+          "ML & Data",
+          "PyTorch, scikit-learn, ONNX Runtime, pandas, LoRA, pgvector"
+        ],
+        [
+          "Concepts",
+          "Distributed systems, Raft, model quantization, schema validation, integration testing"
+        ]
       ]
     }
   ]

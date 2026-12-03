@@ -29,7 +29,7 @@ I like problems where software has to work under real constraints: slow hardware
 - Work that ships to users
 
 ## Resume rules (standing, win over the skill's defaults)
-- Default Experience: Northwind Analytics, Contoso Robotics.
+- Default Experience: Northwind Analytics, Contoso Robotics, Tailspin Logistics.
 - Default Research & Student Teams: State University NLP Lab, Solar Car Team.
 - The help desk job is used only for IT or support postings.
 - Education line: "B.S. Computer Science, Minor in Statistics -- GPA: 3.82" with "Springfield, IL" right.
