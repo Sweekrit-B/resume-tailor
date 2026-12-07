@@ -15,12 +15,14 @@ Claude skills that build a one-page resume and a short cover letter for each job
 - **`cover-letter` skill:** short cover letters and answers to "why this role / company / are you a good fit" questions.
 - **`gen_resume.py`:** content JSON to a Jake's-template LaTeX resume, PDF only.
 - **`check_resume.py`:** checks any resume PDF for page count, bottom margin, wrapped bullets and right-edge overflow.
+- **`audit_resume.py`:** compares a built resume with the posting and your experience list: missing keywords the list supports, figures that don't trace to the list, and skills no job or project uses.
 - **`make_cover_letter.py`:** plain text to a one-page PDF (Cambria 11 pt). Rejects em dashes and leftover `[placeholders]`.
 
 ## How it stays honest
 
 - `experience.md` is the only source of facts. Claude never uses a number, title, date or tool that isn't in it.
-- Tag a changed fact `[SUPERSEDED, do not use]` instead of deleting it. Record decisions under RESOLVED BY YOU, and park uncertain items under STILL OPEN. Claude won't use those until you settle them.
+- `experience.md` has one block per job or project: the header to print, whether it is used by default, the facts, and cautions next to the facts they limit. Decisions that span entries go in Global rules at the top, and uncertain items go under Open questions, which Claude won't use until you settle them.
+- When a fact changes, the old line moves to `experience_archive.md` with the date and reason. Claude never reads the archive for resumes, so `experience.md` holds only current facts.
 - Your standing preferences (default jobs, titles, education line, greeting) live in `profile.md` and override the skill's defaults. Personal data never goes into the skill itself.
 - Claude fills only non-sensitive application fields. You upload files, answer legal, EEO and screening questions, and press Submit.
 

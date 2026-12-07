@@ -14,6 +14,7 @@ All personal data lives in the user's data folder, never inside this skill:
 ```
 <data dir>/
   experience.md      the ONLY source of facts
+  experience_archive.md   retired facts, history only, never used
   profile.md         contact details, goals, and the user's standing rules
   resumes/           tailored resume PDFs
   cover-letters/     cover letter PDFs
@@ -21,7 +22,7 @@ All personal data lives in the user's data folder, never inside this skill:
 
 Find it in this order: `$RESUME_DIR` if set; a folder the user named earlier in the conversation; `~/resume` if it exists. Otherwise ask where it is.
 
-**First run.** If the folder has no `experience.md`, offer to set it up. Copy `templates/experience.md` and `templates/profile.md` from this skill's folder into it, and create `resumes/` and `cover-letters/`. Then ask the user to replace the example person with their own facts, or offer to fill both files from an old resume they paste or attach. Lines taken from an old resume get the source word `(resume)`.
+**First run.** If the folder has no `experience.md`, offer to set it up. Copy `templates/experience.md`, `templates/experience_archive.md` and `templates/profile.md` from this skill's folder into it, and create `resumes/` and `cover-letters/`. Then ask the user to replace the example person with their own facts, or offer to fill both files from an old resume they paste or attach. Lines taken from an old resume get the source word `(resume)`. Keep the layout of `templates/experience.md`: one block per job or project with a Resume header, a Default line, Facts and optional Cautions and Line bank.
 
 **Git (optional).** If the data folder is a git repository, run `git -C <data dir> pull --rebase` before reading. After writing, commit only the files this run made or changed, with `resume: <company> <position>` or `list: <what changed>`, and push. If the push fails, report the error and leave the commit local.
 
@@ -29,14 +30,14 @@ If the user invokes the skill with no request, ask exactly one question: "Do you
 
 ## Rules that override everything
 
-- **Facts.** Every bullet, number, title, date, tool and skill traces to a line in `experience.md`. Lines tagged `[SUPERSEDED, do not use]` are never used. The RESOLVED BY YOU section wins over older lines. Items in STILL OPEN are not used until the user settles them; say so when one would have helped.
+- **Facts.** Every bullet, number, title, date, tool and skill traces to a line in `experience.md`. Read its "How to use this file" section first. Priority: Global rules, then each entry's Facts and Cautions, then its Line bank (past phrasings, which may be reworded but never stretched). Every line in it is current. `experience_archive.md` holds retired lines and is never used. Items under Open questions are not used until the user settles them; say so when one would have helped.
 - **Standing rules.** The `Resume rules` and `Cover letter rules` sections of `profile.md` win over the defaults in this skill (default entries, titles, education line, greeting, and so on).
 - **Never** claim experience, tools, clearance, work authorization, citizenship or availability that the files do not state. Never disclose gaps or write "I don't have X".
 - **Never** answer legal attestations, EEO, or screening questions for the user unless they supply the answers.
 
 ## ADD MODE
 
-Append what the user tells you to `experience.md`: plain-text lines under the right employer, project or section, with the source word `(interview)`. If a new fact replaces an old one, tag the old line `[SUPERSEDED, do not use]` and record the decision in RESOLVED BY YOU. Tell the user exactly what you added. Change nothing else. Never embellish or round a number.
+Add what the user tells you to `experience.md` under the right entry's Facts, or the right section, with the source word `(interview)`. A new job or project gets a new block in the same layout as the others. If a new fact replaces an old one, move the old line to `experience_archive.md` under the same entry with the date and reason; if the decision applies across entries, add it to Global rules. If the user settles an Open question, move the answer into the entry and delete the question. Tell the user exactly what you added. Change nothing else. Never embellish or round a number.
 
 ## RESUME MODE: always a resume plus a cover letter
 
@@ -56,10 +57,11 @@ No professional summary. Add coursework only when the posting asks for it: at mo
 ### Pipeline
 
 1. **Read the posting.** Note keywords, required and preferred experience, and eligibility: graduation window, work authorization or sponsorship, clearance, return-to-school rules, location or on-site requirements.
-2. **Choose content** from `experience.md` only. Order entries, bullets, projects and skills by relevance to this posting. Use the user's default entries from `profile.md` unless the posting calls for others.
+2. **Choose content** from `experience.md` only. Order entries, bullets, projects and skills by relevance to this posting. Use each entry's Default line and the default entries in `profile.md` unless the posting calls for others.
 3. **Write a content JSON** in a scratch folder. Start from `templates/content.json` in this skill. The order of `sections` sets the order on the page. Section kinds are `jobs`, `projects` and `skills`. Write `**text**` for bold.
 4. **Build:** `python3 <skill dir>/scripts/gen_resume.py content.json --out-dir <data dir>/resumes`. It compiles in a temporary folder, copies only the PDF out, and runs the page checks.
 5. **Verify.** The script checks for exactly one page, bottom of text at or under 752 pt, no wrapped bullets, no wrapped skills lines, and nothing past the right margin. Then render it with `pdftoppm -r 80 -png -singlefile <pdf> <scratch>/page` and look at the image yourself. Fix any problem in the JSON and rebuild. Never shrink spacing or fonts to make it fit.
+5b. **Audit.** Save the posting text to `posting.txt` in scratch and run `python3 <skill dir>/scripts/audit_resume.py <pdf> --posting posting.txt --list <data dir>/experience.md`. It reports posting keywords the resume covers only in the skills line or misses although the list supports them, figures that do not trace to the list, and skills no job or project uses. Move a supported keyword into a bullet, fix or drop any untraced figure, and rebuild.
 6. **Cover letter.** Write it (see COVER LETTER), save it as `letter.txt` in scratch, and build it with `python3 <skill dir>/scripts/make_cover_letter.py letter.txt --out-dir <data dir>/cover-letters --name <first>_<last>_cover_letter_<company>_<position>`.
 7. **Commit and push** if the data folder is a git repository. Then give the user both paths.
 8. **Summarize** in one short list: which bullets lead, what was left off, posting keywords that are missing from `experience.md`, and eligibility risks. Missing keywords are things to add to the list if they are true, never things to claim.
@@ -82,7 +84,7 @@ Pick one that proves fundamentals (built from scratch, systems, algorithms), one
 
 ### Skills
 
-Use 4 labeled lines with items only from the SKILLS section of `experience.md`. Drop tools the posting does not care about. Pick labels by role, for example:
+Use 4 labeled lines with items only from the Skills section of `experience.md`. Drop tools the posting does not care about. Pick labels by role, for example:
 - Backend: Languages, Backend & Cloud, Data, Concepts
 - ML: Languages, ML & Data, Cloud & Platform, Concepts
 - PM: Program & Product, Tools & Methods, Data & Analytics, Languages & Systems

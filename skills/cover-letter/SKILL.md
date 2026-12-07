@@ -10,7 +10,7 @@ Short, concrete application writing built from the user's real experience and th
 ## Sources
 
 Read both files from the user's data folder (`$RESUME_DIR` if set, else `~/resume`, else ask; same folder as the `resume-tailor` skill):
-- `experience.md`: the only source of facts. Lines tagged `[SUPERSEDED, do not use]` are never used. STILL OPEN items are not used until the user settles them.
+- `experience.md`: the only source of facts. Follow its "How to use this file" section: Global rules first, then each entry's Facts and Cautions. Items under Open questions are not used until the user settles them. Never use `experience_archive.md`, which holds retired lines.
 - `profile.md`: the user's motivations, target roles, values, and cover letter rules. Its rules win over the defaults here.
 
 If neither file exists, ask the user to paste their resume or background, and offer to set up the folder with the `resume-tailor` skill.

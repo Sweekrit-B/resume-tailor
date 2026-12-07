@@ -36,6 +36,21 @@ def test_resume(tmp):
     print("ok   example resume builds and passes the page checks")
 
 
+def test_audit(tmp):
+    name = json.loads(CONTENT.read_text())["output_name"]
+    posting = tmp / "posting.txt"
+    posting.write_text("Backend intern: Python, Go, Kubernetes, distributed systems, CI/CD.")
+    r = run("audit_resume.py", tmp / f"{name}.pdf", "--posting", posting,
+            "--list", SKILL / "templates" / "experience.md")
+    assert r.returncode == 0, r.stdout + r.stderr
+    for part in ("1. KEYWORD COVERAGE", "2. NUMBERS", "3. DEFENSIBILITY"):
+        assert part in r.stdout, r.stdout
+    assert "Kubernetes" in r.stdout.split("missing, not in list")[1].splitlines()[0], r.stdout
+    numbers = r.stdout.split("2. NUMBERS")[1].split("3. DEFENSIBILITY")[0]
+    assert "none: every figure traces" in numbers, "header contact details must not be audited: " + numbers
+    print("ok   audit reports keywords, numbers and skills against the example list")
+
+
 def test_overflow_is_caught(tmp):
     c = json.loads(CONTENT.read_text())
     c["output_name"] = "overflow"
@@ -79,6 +94,7 @@ def main():
     with tempfile.TemporaryDirectory() as d:
         tmp = pathlib.Path(d)
         test_resume(tmp)
+        test_audit(tmp)
         test_overflow_is_caught(tmp)
         test_header_required(tmp)
         test_cover_letter(tmp)
