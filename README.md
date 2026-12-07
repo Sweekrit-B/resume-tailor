@@ -82,11 +82,12 @@ Then ask Claude:
 
 > Set up my resume folder.
 
-Claude copies the two templates in and creates `resumes/` and `cover-letters/`. Replace the example person with your own facts. You can also paste an old resume and ask Claude to fill both files from it.
+Claude copies the three templates in and creates `resumes/` and `cover-letters/`. Replace the example person with your own facts. You can also paste an old resume and ask Claude to fill both files from it.
 
 ```
 ~/resume/
-  experience.md      every fact you might put on a resume, one per line
+  experience.md      every fact you might put on a resume, one block per job or project
+  experience_archive.md   facts you retired, kept for history and never used
   profile.md         contact details, goals, and your standing rules
   resumes/           tailored resume PDFs
   cover-letters/     cover letter PDFs
@@ -140,6 +141,10 @@ python3 skills/resume-tailor/scripts/check_resume.py out/alex_rivera_resume_fabr
 ```
 
 ```bash
+python3 skills/resume-tailor/scripts/audit_resume.py out/alex_rivera_resume_fabrikam_backend_engineering_intern.pdf --posting posting.txt --list skills/resume-tailor/templates/experience.md
+```
+
+```bash
 python3 skills/resume-tailor/scripts/make_cover_letter.py skills/resume-tailor/templates/letter.txt --out-dir out --name alex_rivera_cover_letter
 ```
 
@@ -169,8 +174,8 @@ git tag v1.0.0 && git push origin v1.0.0
 .claude-plugin/              plugin manifest, marketplace, icon
 skills/resume-tailor/
   SKILL.md                   resume + cover letter workflow
-  scripts/                   gen_resume.py, check_resume.py, make_cover_letter.py
-  templates/                 resume_preamble.tex, experience.md, profile.md, content.json, letter.txt
+  scripts/                   gen_resume.py, check_resume.py, audit_resume.py, make_cover_letter.py
+  templates/                 resume_preamble.tex, experience.md, experience_archive.md, profile.md, content.json, letter.txt
 skills/cover-letter/
   SKILL.md                   cover letters and application answers
 tests/test_tools.py          smoke test
